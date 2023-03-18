@@ -21,14 +21,5 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('login/in/1', [AttendanceController::class, 'insert']);
-Route::get('logout/1', [AttendanceController::class, 'insertOut']);
-
-/*cedrick nii na areaaa */
-
-Route::get('course/input', function () {
-    return view('course');
-});
-Route::get('Sdelete/input', function () {
-    return view('Sdelete');
-});
+Route::get('log/in/{id}', [AttendanceController::class, 'insert']);
+Route::get('log/out/{id}', [AttendanceController::class, 'insertOut']);
