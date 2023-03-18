@@ -2,7 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AttendanceController;
-
+use App\Http\Controllers\UserTableController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -23,3 +23,6 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('login/in/1', [AttendanceController::class, 'insert']);
 Route::get('logout/1', [AttendanceController::class, 'insertOut']);
+
+// UserTable Route - Bhea
+Route::get('layouts/usertable', [UserTableController::class, 'index']);
