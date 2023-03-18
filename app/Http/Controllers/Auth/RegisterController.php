@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Http\Request;
 
 class RegisterController extends Controller
 {
@@ -44,16 +45,19 @@ class RegisterController extends Controller
     /**
      * Get a validator for an incoming registration request.
      *
-     * @param  array  $data
+     * @param  array  $request
      * @return \Illuminate\Contracts\Validation\Validator
      */
-    protected function validator(array $data)
+    protected function validator(array $request)
     {
-        return Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
+        return Validator::make($request, [
+            'firstName' => ['required', 'string', 'max:255'],
+            'middleName' => ['nullable', 'string',  'max:255'],
+            'lastName' => ['required', 'string', 'max:255'],
+            'suffix' => ['nullable', 'string', 'max:255'],
             'gender' => ['required', 'string', 'in:male,female'],
             'idNum' => ['required', 'string', 'regex:/[89]\d{5}/'],
-            'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
+            'email' => ['required', 'string', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'department' => ['required', 'string', 'in:SoMedicine,SoNursing,AllHealth,ASBME,BasicEd'],
             'course' => ['required', 'string'],
@@ -66,16 +70,19 @@ class RegisterController extends Controller
      * @param  array  $data
      * @return \App\Models\User
      */
-    protected function create(array $data)
+    public function create(array $request)
     {
         return User::create([
-            'name' => $data['name'],
-            'gender' => $data['gender'],
-            'idNum' => $data['idNum'],
-            'email' => $data['email'],
-            'password' => Hash::make($data['password']),
-            'department' => $data['department'],
-            'course' => $data['course'],
+            'firstName' => $request['firstName'],
+            'middleName' => $request['middleName'],
+            'lastName' => $request['lastName'],
+            'suffix' => $request['suffix'],
+            'gender' => $request['gender'],
+            'idNum' => $request['idNum'],
+            'email' => $request['email'],
+            'password' => Hash::make($request['password']),
+            'department' => $request['department'],
+            'course' => $request['course'],
         ]);
     }
 }
