@@ -23,3 +23,8 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('log/in/{id}', [AttendanceController::class, 'insert']);
 Route::get('log/out/{id}', [AttendanceController::class, 'insertOut']);
+
+Route::get('studentview/input', function () {
+    return view('studentview');
+
+});
