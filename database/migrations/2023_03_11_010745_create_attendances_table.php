@@ -18,9 +18,8 @@ return new class extends Migration
             $table->integer('studentId');
             $table->datetime('timeIn');
             $table->integer('event');
-            $table->datetime('timeOut');
+            $table->datetime('timeOut')->nullable();
             $table->timestamps();
-
         });
     }
 

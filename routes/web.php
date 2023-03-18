@@ -21,5 +21,5 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-Route::get('login/in/1', [AttendanceController::class, 'insert']);
-Route::get('logout/1', [AttendanceController::class, 'insertOut']);
+Route::get('log/in/{id}', [AttendanceController::class, 'insert']);
+Route::get('log/out/{id}', [AttendanceController::class, 'insertOut']);
