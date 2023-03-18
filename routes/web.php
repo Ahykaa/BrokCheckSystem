@@ -23,3 +23,8 @@ Auth::routes();
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::get('login/in/1', [AttendanceController::class, 'insert']);
 Route::get('logout/1', [AttendanceController::class, 'insertOut']);
+
+//cedrick nii na areaaa
+Route::get('course/input', function () {
+    return view('course');
+});
