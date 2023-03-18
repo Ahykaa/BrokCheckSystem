@@ -197,7 +197,7 @@
                                         addCourseOption('BS of Secondary Education');
                                         addCourseOption('BS of Early childhood education');
                                         addCourseOption('BS in Business Administration');
-                                        addCourseOption('BS in Hotel & Restaurant Management');
+                                        addCourseOption('BS in Hospitality Management');
                                         break;
                                     case 'BasicEd':
                                         addCourseOption('Senior High School');
