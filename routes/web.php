@@ -3,6 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AttendanceController;
 use App\Http\Controllers\UserTableController;
+use App\Http\Controllers\EventController;
+use App\Http\Controllers\CourseController;
+
+
+
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -21,13 +27,9 @@ Route::get('/', function () {
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-<<<<<<< HEAD
-Route::get('login/in/1', [AttendanceController::class, 'insert']);
-Route::get('logout/1', [AttendanceController::class, 'insertOut']);
-
-// UserTable Route - Bhea
-Route::get('layouts/usertable', [UserTableController::class, 'index']);
-=======
 Route::get('log/in/{id}', [AttendanceController::class, 'insert']);
 Route::get('log/out/{id}', [AttendanceController::class, 'insertOut']);
->>>>>>> 0d88f9f124f35aa9a10285bb87979311f84088c8
+Route::get('layouts/usertable', [UserTableController::class, 'index']);
+
+Route::get('event', [EventController::class, 'eventIndex'])->name('event');
+Route::get('course', [CourseController::class, 'create'])->name('course');
